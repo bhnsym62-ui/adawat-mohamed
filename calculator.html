@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحاسبة | أدوات محمد</title>
+<style>
+body{font-family:system-ui;background:#0f172a;color:white;text-align:center;padding:20px;margin:0}
+a{color:#38bdf8;text-decoration:none}
+.calc{max-width:350px;margin:20px auto;background:white;border-radius:20px;padding:15px}
+#res{background:#0f172a;color:white;font-size:32px;padding:15px;border-radius:12px;text-align:left;min-height:45px;overflow:hidden}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+button{padding:18px;font-size:20px;border:0;border-radius:12px;background:#e2e8f0;font-weight:bold}
+button.op{background:#f59e0b;color:white}
+button.eq{background:#22c55e;color:white}
+button.clr{background:#ef4444;color:white}
+</style>
+</head>
+<body>
+<a href="index.html">⬅ رجوع للرئيسية</a>
+<h1>🧮 الحاسبة</h1>
+<div class="calc">
+<div id="res">0</div>
+<div class="btns">
+<button class="clr" onclick="clr()">C</button>
+<button onclick="add('(')">(</button>
+<button onclick="add(')')">)</button>
+<button class="op" onclick="add('/')">÷</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="op" onclick="add('*')">×</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="op" onclick="add('-')">-</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="op" onclick="add('+')">+</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button onclick="del()">⌫</button>
+<button class="eq" onclick="calc()">=</button>
+</div>
+</div>
+<p>made by محمد ابراهيم</p>
+<script>
+let r=document.getElementById('res');
+let v="";
+function add(x){v+=x; r.textContent=v}
+function clr(){v=""; r.textContent="0"}
+function del(){v=v.slice(0,-1); r.textContent=v||"0"}
+function calc(){try{v=String(eval(v)); r.textContent=v}catch(e){r.textContent="خطأ"; v=""}}
+</script>
+</body>
+</html>
